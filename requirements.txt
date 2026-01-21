@@ -1,0 +1,4 @@
+streamlit
+spacy
+jinja2
+scikit-learn

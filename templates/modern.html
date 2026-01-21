@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Helvetica', sans-serif; margin: 0; padding: 0; color: #333; }
+        .container { display: flex; height: 100vh; }
+
+        /* Left Sidebar (Blue) */
+        .sidebar { width: 30%; background-color: #2c3e50; color: white; padding: 30px; text-align: center; }
+        .sidebar h1 { margin-bottom: 5px; font-size: 24px; text-transform: uppercase; }
+        .sidebar p { font-size: 14px; color: #bdc3c7; }
+        .contact-info { margin-top: 30px; font-size: 13px; text-align: left; }
+        .contact-info div { margin-bottom: 10px; }
+        .skills-section { margin-top: 40px; text-align: left; }
+        .skill-tag { display: inline-block; background: #34495e; padding: 5px 10px; margin: 3px; border-radius: 3px; font-size: 12px; }
+
+        /* Right Content (White) */
+        .main-content { width: 70%; padding: 40px; background-color: #ecf0f1; }
+        .section { margin-bottom: 25px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .section-title { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 5px; margin-bottom: 15px; font-weight: bold; letter-spacing: 1px; }
+        .job-title { font-weight: bold; font-size: 16px; color: #2980b9; }
+        .company { font-style: italic; color: #7f8c8d; font-size: 14px; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h1>{{ name }}</h1>
+            <p>AI & Data Science Enthusiast</p>
+
+            <div class="contact-info">
+                <div>📧 {{ email }}</div>
+                <div>📱 {{ phone }}</div>
+                {% if linkedin %}<div>🔗 <a href="{{ linkedin }}" style="color: white;">LinkedIn</a></div>{% endif %}
+                {% if github %}<div>💻 <a href="{{ github }}" style="color: white;">GitHub</a></div>{% endif %}
+            </div>
+
+            <div class="skills-section">
+                <div style="border-bottom: 1px solid #7f8c8d; padding-bottom: 5px; margin-bottom: 10px;">SKILLS</div>
+                {% for skill in skills %}
+                <span class="skill-tag">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="section">
+                <div class="section-title">WORK EXPERIENCE</div>
+                {% for exp in experience %}
+                <div style="margin-bottom: 15px;">
+                    <div class="job-title">{{ exp.Role }}</div>
+                    <div class="company">{{ exp.Company }}</div>
+                    <div style="font-size: 14px;">{{ exp.Description }}</div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="section">
+                <div class="section-title">PROJECTS</div>
+                {% for proj in projects %}
+                <div style="margin-bottom: 15px;">
+                    <div class="job-title">{{ proj.Title }}</div>
+                    <div class="company">{{ proj.Tech }}</div>
+                    <div style="font-size: 14px;">{{ proj.Description }}</div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="section">
+                <div class="section-title">EDUCATION</div>
+                {% for edu in education %}
+                <div style="margin-bottom: 10px;">
+                    <div style="font-weight: bold;">{{ edu.Degree }}</div>
+                    <div style="font-size: 14px; color: #555;">{{ edu.College }} | {{ edu.Year }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
